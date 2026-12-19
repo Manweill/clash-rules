@@ -157,6 +157,14 @@ proxy-groups:
 
 # 规则路由
 rules:
+  # Bilibili PCDN / MCDN 拦截
+  - DOMAIN-SUFFIX,mcdn.bilivideo.cn,REJECT
+  - DOMAIN-SUFFIX,https://bilivideo.com,REJECT
+  - DOMAIN-SUFFIX,szbdyd.com,REJECT
+  - DOMAIN-SUFFIX,pcdn.bilivideo.cn,REJECT
+  - DOMAIN-KEYWORD,mcdn.bilivideo,REJECT
+  # 部分地区运营商劫持或自建边缘节点特征（按需开启）
+  - DOMAIN-REGEX,^upos-sz-mirror.*\.bilivideo\.com$,DIRECT # 保留优质大厂镜像走直连
   # 拦截规则
   - AND,((DST-PORT,443),(NETWORK,UDP),(NOT,((GEOIP,CN)))),REJECT
   # 局域网/直连规则
