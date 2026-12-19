@@ -157,6 +157,7 @@ proxy-groups:
 
 # 规则路由
 rules:
+  - 
   # Bilibili PCDN / MCDN 拦截
   - DOMAIN-SUFFIX,mcdn.bilivideo.cn,REJECT
   - DOMAIN-SUFFIX,https://bilivideo.com,REJECT
@@ -187,7 +188,7 @@ rules:
 
   # GEOIP & 兜底
   - GEOIP,LAN,DIRECT,no-resolve
-  - GEOIP,CN,国内流量,no-resolve
+  - GEOIP,CN,国内流量,DIRECT
   - MATCH,漏网之鱼
 
 # 规则集提供者 (来源: Loyalsoldier/clash-rules)
