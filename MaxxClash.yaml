@@ -157,7 +157,7 @@ proxy-groups:
 
 # 规则路由
 rules:
-  - 
+  - DOMAIN-SUFFIX,flowercloud,DIRECT
   # Bilibili PCDN / MCDN 拦截
   - DOMAIN-SUFFIX,mcdn.bilivideo.cn,REJECT
   - DOMAIN-SUFFIX,https://bilivideo.com,REJECT
