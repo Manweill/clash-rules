@@ -10,7 +10,7 @@
  # >>=====================================<<
 
 # 锚点配置
-x-base-provider: &base-provider {type: http, interval: 86400, health-check: {enable: true, url: 'https://www.google.com/generate_204', interval: 300}, filter: '^(?!.*(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author))'}
+x-base-provider: &base-provider {type: http, proxy: DIRECT,interval: 86400, health-check: {enable: true, url: 'https://www.google.com/generate_204', interval: 300}, filter: '^(?!.*(群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author))'}
 
 x-url-test:     &url-test     { type: url-test, url: "https://www.gstatic.com/generate_204", interval: 300, empty-fallback: REJECT, include-all: true, hidden: true, tolerance: 50 }
 x-load-balance: &load-balance { type: load-balance, url: "https://www.gstatic.com/generate_204", interval: 300, empty-fallback: REJECT, include-all: true, hidden: true, strategy: consistent-hashing }
@@ -31,13 +31,7 @@ x-rule-set: &rule-set { type: http, behavior: domain, format: yaml, interval: 86
 x-rule-set-ip: &rule-set-ip { type: http, behavior: ipcidr, format: yaml, interval: 86400 }
 
 
-# proxy-providers:
-#   # 示例1：远程机场订阅 / HTTP Provider
-#   airport-a:
-#     <<: *base-provider
-#     url: "https://example.com/api/v1/client/subscribe?token=YOUR_TOKEN_HERE"
-#     path: ./providers/airport-a.yaml
-
+proxy-providers:
 #     # 可选：覆盖基础健康检查配置
 #     health-check:
 #       enable: true
@@ -157,6 +151,8 @@ proxy-groups:
 
 # 规则路由
 rules:
+  - DOMAIN-SUFFIX,api.xmancdn.net,DIRECT
+  - DOMAIN-SUFFIX,flowercloud,DIRECT
   - DOMAIN-SUFFIX,flowercloud,DIRECT
   # Bilibili PCDN / MCDN 拦截
   - DOMAIN-SUFFIX,mcdn.bilivideo.cn,REJECT
