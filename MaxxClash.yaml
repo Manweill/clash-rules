@@ -194,7 +194,7 @@ rule-providers:
   gai:          { <<: *rule-set, url: "https://ghfast.top/https://raw.githubusercontent.com/Manweill/clash-rules/refs/heads/main/AI.txt" }
   proxy:        { <<: *rule-set, url: "https://ghfast.top/https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt" }
   direct:       { <<: *rule-set, url: "https://ghfast.top/https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/direct.txt" }
-  google:       {<<: *rule-set, url: "https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/google.txt"}
+  google:       { <<: *rule-set, url: "https://ghfast.top/https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/google.txt"}
   telegramcidr: { <<: *rule-set-ip, url: "https://ghfast.top/https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/telegramcidr.txt" }
   cncidr:       { <<: *rule-set-ip, url: "https://ghfast.top/https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/cncidr.txt" }
   lancidr:      { <<: *rule-set-ip, url: "https://ghfast.top/https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/lancidr.txt" }
